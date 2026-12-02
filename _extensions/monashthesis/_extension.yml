@@ -33,6 +33,20 @@ contributes:
       template-partials:
         - "before-title.tex"
         - "title.tex"
+    typst:
+      papersize: a4
+      margin:
+        x: 2.5cm
+        y: 2.5cm
+      toc: true
+      toc-title: Table of contents
+      citeproc: true
+      template-partials:
+        - typst-template.typ
+        - typst-show.typ
+      filters:
+        - path: typst-book.lua
+          at: post-quarto
     html:
       theme:
         - cosmo

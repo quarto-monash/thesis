@@ -22,4 +22,5 @@ degrees: 'B.Sc. (Hons), University of Tangambalanga'
 
 format:
   monashthesis-html: default
-  monashthesis-pdf: default
+  # Use monashthesis-pdf here to make LaTeX the default PDF renderer.
+  monashthesis-typst: default

@@ -70,6 +70,7 @@ tab <- tribble(
 
 ::: {.content-visible when-format="html"}
 ```{r}
+#| eval: !expr knitr::is_html_output()
 tab |>
   kable() |>
   row_spec(0, align = "l")
@@ -78,6 +79,7 @@ tab |>
 
 ::: {.content-visible when-format="pdf"}
 ```{r}
+#| eval: !expr knitr::is_latex_output()
 tab |>
   kable(booktabs = TRUE, format = "latex") |>
   kable_styling(
@@ -88,6 +90,37 @@ tab |>
   column_spec(1, width = "1.2cm") |>
   column_spec(c(2, 4:6), width = "2.6cm") |>
   row_spec(0, align = "l", bold = TRUE)
+```
+:::
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#block[
+#set text(size: 9pt)
+#set par(justify: false)
+#let widths = (11%, 17%, 11%, 21%, 24%, 16%)
+#show table: it => {
+  if it.columns == widths {
+    it
+  } else {
+    table(
+      columns: widths,
+      align: it.align,
+      inset: 4pt,
+      stroke: 0.4pt + gray,
+      ..it.children,
+    )
+  }
+}
+```
+
+```{r}
+#| eval: !expr knitr::pandoc_to("typst")
+knitr::kable(tab, format = "pipe", align = "l")
+```
+
+```{=typst}
+]
 ```
 :::
 
@@ -109,6 +142,7 @@ Main Supervisor signature:
 Date:
 
 `\newpage`{=latex}
+`#pagebreak(weak: true)`{=typst}
 
 ### Reproducibility statement
 
@@ -140,7 +174,11 @@ I would like to thank my pet goldfish for ...
 > These could include significant contributions to: the conception and design of the project; non-routine technical work; analysis and interpretation of research data; drafting significant parts of the work or critically revising it to contribute to the interpretation.
 
 <!--
-The following line is required to re-set page numbering after preliminary material in the pdf output. Do not remove
+The following lines reset page numbering after the preliminary material in the LaTeX and Typst outputs.
 -->
 
 `\clearpage\pagenumbering{arabic}\setcounter{page}{1}`{=latex}
+
+```{=typst}
+#show: monash-main-matter
+```
