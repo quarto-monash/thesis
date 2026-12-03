@@ -1,6 +1,6 @@
 title: Monash Thesis Format Template
-author: Rob J Hyndman
-version: 2.0.0
+author: Rob J Hyndman and Michael Lydeamore
+version: 2.1.0
 contributes:
   formats:
     common:
@@ -33,6 +33,21 @@ contributes:
       template-partials:
         - "before-title.tex"
         - "title.tex"
+    typst:
+      papersize: a4
+      font-paths:
+        - fonts
+      link-citations: true
+      toc: true
+      toc-title: Table of contents
+      citeproc: true
+      csl: monash-thesis.csl
+      template-partials:
+        - typst-template.typ
+        - typst-show.typ
+      filters:
+        - path: typst-book.lua
+          at: post-quarto
     html:
       theme:
         - cosmo

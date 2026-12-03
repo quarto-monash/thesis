@@ -14,12 +14,13 @@ book:
     style: "docked"
 
 bibliography: thesisrefs.bib
-csl: american-statistical-association.csl
 degreetype: Doctor of Philosophy
 submitted: 2024
 affiliation: Department of Econometrics & Business Statistics
 degrees: 'B.Sc. (Hons), University of Tangambalanga'
 
 format:
-  monashthesis-html: default
-  monashthesis-pdf: default
+  monashthesis-html:
+    csl: american-statistical-association.csl
+  # Use monashthesis-pdf here to make LaTeX the default PDF renderer.
+  monashthesis-typst: default

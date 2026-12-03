@@ -70,6 +70,7 @@ tab <- tribble(
 
 ::: {.content-visible when-format="html"}
 ```{r}
+#| eval: !expr knitr::is_html_output()
 tab |>
   kable() |>
   row_spec(0, align = "l")
@@ -78,6 +79,7 @@ tab |>
 
 ::: {.content-visible when-format="pdf"}
 ```{r}
+#| eval: !expr knitr::is_latex_output()
 tab |>
   kable(booktabs = TRUE, format = "latex") |>
   kable_styling(
@@ -88,6 +90,43 @@ tab |>
   column_spec(1, width = "1.2cm") |>
   column_spec(c(2, 4:6), width = "2.6cm") |>
   row_spec(0, align = "l", bold = TRUE)
+```
+:::
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#block[
+#v(-9.5pt)
+#set text(size: 9.5pt)
+#set par(justify: false, leading: 11.4pt)
+// Text widths as in the LaTeX version, plus 6pt padding on each side
+#let widths = (1.2cm, 2.6cm, 1fr, 2.6cm, 2.6cm, 2.6cm).map(w => if type(w) == length { w + 12pt } else { w })
+#show table.cell.where(y: 0): set text(weight: "bold")
+#show table: it => {
+  if it.columns == widths {
+    it
+  } else {
+    table(
+      columns: widths,
+      align: (x, y) => if x == 0 and y > 0 { right } else { left },
+      inset: (_, y) => (
+        x: 6pt,
+        top: if y == 0 { 9.6pt } else { 9.4pt },
+        bottom: if y == 0 { 7.5pt } else { 6pt },
+      ),
+      ..it.children,
+    )
+  }
+}
+```
+
+```{r}
+#| eval: !expr knitr::pandoc_to("typst")
+knitr::kable(tab, format = "pipe", align = "l")
+```
+
+```{=typst}
+]
 ```
 :::
 
@@ -109,6 +148,7 @@ Main Supervisor signature:
 Date:
 
 `\newpage`{=latex}
+`#pagebreak(weak: true)`{=typst}
 
 ### Reproducibility statement
 
@@ -140,7 +180,11 @@ I would like to thank my pet goldfish for ...
 > These could include significant contributions to: the conception and design of the project; non-routine technical work; analysis and interpretation of research data; drafting significant parts of the work or critically revising it to contribute to the interpretation.
 
 <!--
-The following line is required to re-set page numbering after preliminary material in the pdf output. Do not remove
+The following lines reset page numbering after the preliminary material in the LaTeX and Typst outputs.
 -->
 
 `\clearpage\pagenumbering{arabic}\setcounter{page}{1}`{=latex}
+
+```{=typst}
+#show: monash-main-matter
+```
