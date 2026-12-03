@@ -35,12 +35,13 @@ contributes:
         - "title.tex"
     typst:
       papersize: a4
-      margin:
-        x: 2.5cm
-        y: 2.5cm
+      font-paths:
+        - fonts
+      link-citations: true
       toc: true
       toc-title: Table of contents
       citeproc: true
+      csl: monash-thesis.csl
       template-partials:
         - typst-template.typ
         - typst-show.typ

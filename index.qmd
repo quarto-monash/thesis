@@ -96,18 +96,24 @@ tab |>
 ::: {.content-visible when-format="typst"}
 ```{=typst}
 #block[
-#set text(size: 9pt)
-#set par(justify: false)
-#let widths = (11%, 17%, 11%, 21%, 24%, 16%)
+#v(-9.5pt)
+#set text(size: 9.5pt)
+#set par(justify: false, leading: 11.4pt)
+// Text widths as in the LaTeX version, plus 6pt padding on each side
+#let widths = (1.2cm, 2.6cm, 1fr, 2.6cm, 2.6cm, 2.6cm).map(w => if type(w) == length { w + 12pt } else { w })
+#show table.cell.where(y: 0): set text(weight: "bold")
 #show table: it => {
   if it.columns == widths {
     it
   } else {
     table(
       columns: widths,
-      align: it.align,
-      inset: 4pt,
-      stroke: 0.4pt + gray,
+      align: (x, y) => if x == 0 and y > 0 { right } else { left },
+      inset: (_, y) => (
+        x: 6pt,
+        top: if y == 0 { 9.6pt } else { 9.4pt },
+        bottom: if y == 0 { 7.5pt } else { 6pt },
+      ),
       ..it.children,
     )
   }
