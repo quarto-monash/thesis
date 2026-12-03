@@ -1,6 +1,6 @@
 title: Monash Thesis Format Template
 author: Rob J Hyndman
-version: 2.0.0
+version: 2.1.0
 contributes:
   formats:
     common:
